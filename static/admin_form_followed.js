@@ -37,7 +37,11 @@ function submitForm(state) {
   const deviceId = window.location.pathname.split("/").pop(); // 从 URL 中获取设备 ID
   const url = `/admin_form_followed/${deviceId}`;
 
-  const data = getFormData(); // 获取表单数据
+  let data = {};
+
+  if (state == "approved") {
+    data = getFormData(); // 获取表单数据
+  }
 
   data.state = state; // 加上状态字段（驳回或批准）
 

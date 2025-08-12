@@ -15,7 +15,7 @@
       <div class="title">计量管理系统</div>
       <ul class="nav-links">
         <li><a href="/">返回首页</a></li>
-        <li>欢迎, {{ username }}</li>
+        <li>欢迎 {{ username }}</li>
       </ul>
     </nav>
 
@@ -124,7 +124,16 @@
           </li>
           <li>
             证书附件:
-            <div>显示输入的内容</div>
+            <div>
+              {% if cert.file_path %}
+              <a
+                href="{{ url_for('uploaded_file', filename=cert.file_path) }}"
+                target="_blank"
+              >
+                {{ cert.file_path }}
+              </a>
+              {% else %} 无附件 {% endif %}
+            </div>
           </li>
         </ul>
       </section>

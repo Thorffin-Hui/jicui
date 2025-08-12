@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, flash, session, redirect
+from flask import Flask, render_template, request, jsonify, flash, session, redirect, send_from_directory, make_response
 from datetime import timedelta, datetime, timezone
 import json
 import os
@@ -17,9 +17,9 @@ app = Flask(__name__)
 app.secret_key = 'asdfjkl'  
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=1)
 # 配置文件上传的目录
-app.config['UPLOAD_FOLDER'] = 'uploads/'
+app.config['UPLOAD_FOLDER'] = 'uploads/certificates-file'
 app.config['ALLOWED_EXTENSIONS'] = {'pdf', 'doc', 'docx', 'jpg', 'png'}
-
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 # 判断文件类型是否允许
 
 
@@ -277,9 +277,6 @@ class CertificateBasicInfo(db.Model):
     # 创建时间
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
 
-def allowed_file(filename):
-    return '.' in filename and filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
-
 # 配置路由 , boss: 文件上传
 @app.route('/admin_form/<int:device_id>', methods=['GET','POST'])
 def admin_form(device_id):
@@ -301,46 +298,70 @@ def admin_form(device_id):
     traceabilities = Traceability.query.filter_by(device_id=device_id).all()
 
     if request.method == 'POST':
-
-        # 获取 JSON 数据, 参考admin_form.js
-        data = request.get_json()
-
-        if not data or 'state' not in data:
-            return jsonify({"message": "缺少 state 参数"}), 400
+        # --- 處理 FormData 請求 ---
+        # FormData 請求的資料分為 request.form 和 request.files
+        # 從 request.form['metadata'] 獲取 JSON 格式的文字資料
+        try:
+            metadata_str = request.form.get('metadata')
+            print(metadata_str)
+            if not metadata_str:
+                return jsonify({"message": "缺少 metadata 参数"}), 400
+            data = json.loads(metadata_str)
+        except json.JSONDecodeError:
+            return jsonify({"message": "metadata 参数格式不正确"}), 400
 
         # 判断是批准还是驳回操作
-        if data['state'] == 'rejected':
+        if data.get('state') == 'rejected':
             device.state = 'rejected-1'  # 驳回时更新设备状态为 'rejected'
             db.session.commit()
-
             return redirect('/user_submit_list')  # 跳转到用户提交列表
 
         else:
             device.state = 'approved-1'  # 批准时更新设备状态为 'approved-1'
 
-            # 获取额外的表单字段数据
+            # --- 處理檔案上傳 ---
+            file = request.files.get('certificate')
+            print(f'😡{file}')
+            certificate_path = None
+            if file and file.filename:
+                # 使用 secure_filename 處理檔名，防止惡意攻擊
+                filename = secure_filename(file.filename)
+                # 建立檔案的完整儲存路徑
+                save_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                # 儲存檔案
+                file.save(save_path)
+                # 將檔案名稱（或完整路徑）儲存到資料庫
+                certificate_path = filename
+
+
+            # --- 保存证书信息到数据库 ---
+            # 獲取額外的表單字段數據
             is_strong_check = data.get('strongCheck', False)
             has_authorization = data.get('authorization', False)
 
+
             # 保存证书信息
+             # 建立 CertificateBasicInfo 實例
             cert_info = CertificateBasicInfo(
                 user_id=current_user.id,
                 device_id=device_id,
-                certificate_number=data['certificateNumber'],  
-                traceability_agency=data['traceabilityAgency'],
-                traceability_date=datetime.strptime(data['traceabilityDate'], '%Y-%m-%d').date(),
-                traceability_expiry=datetime.strptime(data['traceabilityExpiry'], '%Y-%m-%d').date(),
+                certificate_number=data.get('certificateNumber'),  
+                traceability_agency=data.get('traceabilityAgency'),
+                traceability_date=datetime.strptime(data.get('traceabilityDate'), '%Y-%m-%d').date(),
+                traceability_expiry=datetime.strptime(data.get('traceabilityExpiry'), '%Y-%m-%d').date(),
                 is_strong_check=is_strong_check,
-                certificate_nature=data['certificateNature'],
+                certificate_nature=data.get('certificateNature'),
                 has_authorization=has_authorization,
-                technical_standard=data['technicalStandard']
+                technical_standard=data.get('technicalStandard'),
+                file_path=certificate_path  # 新增的欄位
             )
 
             # 保存到数据库
             db.session.add(cert_info)
             db.session.commit()
 
-            return redirect('/user_submit_list')  # 跳转到用户提交列表
+            return redirect('/user_submit_list')
+
 
     # GET请求显示设备信息和溯源记录
     return render_template(
@@ -378,11 +399,9 @@ def user_form_followed(device_id):
     
     # 获取设备信息
     device = Device.query.get_or_404(device_id)
-    print(f'device:{device}')
 
     # 获取溯源信息
     traceabilities = Traceability.query.filter_by(device_id=device_id).all()
-    
 
     #获取证书信息
     cert = CertificateBasicInfo.query.filter_by(device_id=device_id).first()
@@ -425,7 +444,14 @@ def user_form_followed(device_id):
             cert=cert
             )
  
-
+# 文件下载
+@app.route('/uploads/<filename>')
+def uploaded_file(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+    # response = make_response(send_from_directory(app.config['UPLOAD_FOLDER'], filename))
+    # # 強制瀏覽器下載檔案
+    # response.headers['Content-Disposition'] = f'attachment; filename={filename}'
+    # return response
 # 4. 其它信息及结论
 
 class OtherInfoConclusion(db.Model):
