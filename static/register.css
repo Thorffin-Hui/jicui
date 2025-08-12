@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #fff;
+  flex-direction: column;
+  align-items: center;
+}
+
+.navbar {
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  font-size: 20px;
+  display: flex;
+
+  align-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 50px;
+  color: white;
+  border-end-end-radius: 28px;
+  border-end-start-radius: 28px;
+}
+
+.name {
+  justify-self: center;
+}
+
+.href-index {
+  text-decoration: none;
+  color: #fff;
+  font-size: 20px;
+
+  transition: color 0.3s;
+}
+
+.href-index:hover {
+  color: #e0f7f5;
+}
+
+.register_container {
+  background-color: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  margin-top: 30px;
+  margin: 20px auto;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-top: 5px;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+select:focus {
+  border-color: #00b2a5;
+  outline: none;
+}
+
+.identity {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.identity-radio {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+button {
+  background-color: #71bf44;
+  color: white;
+  font-size: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #00b2a5;
+}
+
+p {
+  text-align: center;
+  margin-top: 20px;
+}
+
+a {
+  text-decoration: none;
+  color: #71bf44;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #00b2a5;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数据分析导航</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',
+    filename='index.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="name">江苏集萃集成电路应用技术创新中心</div>
+      <ul class="nav-links">
+        <li class="scroll-to-section">
+          <a href="{{ url_for('login') }}">重新登录</a>
+        </li>
+        <li class="scroll-to-section">
+          <a>欢迎 {{ username }}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="card-container">
+      <a href="{{ url_for('user_form') }}">
+        <section class="card">
+          <div class="badge badge-1">01</div>
+          <div class="icon">🛠️</div>
+          <div class="title">仪器计量</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="{{ url_for('user_submit_list')}}">
+        <section class="card">
+          <div class="badge badge-2">02</div>
+          <div class="icon">📄</div>
+          <div class="title">提交记录</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="#">
+        <section class="card">
+          <div class="badge badge-3">03</div>
+          <div class="icon">🔧</div>
+          <div class="title">设备保养</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="#">
+        <section class="card">
+          <div class="badge badge-4">04</div>
+          <div class="icon">📒</div>
+          <div class="title">设备台账</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="#">
+        <section class="card">
+          <div class="badge badge-5">05</div>
+          <div class="icon">📏</div>
+          <div class="title">MSA</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="#">
+        <section class="card">
+          <div class="badge badge-6">06</div>
+          <div class="icon">📊</div>
+          <div class="title">FMEA</div>
+          <div class="line"></div>
+        </section>
+      </a>
+
+      <a href="#">
+        <section class="card">
+          <div class="badge badge-7">07</div>
+          <div class="icon">📌</div>
+          <div class="title">Control Plan</div>
+          <div class="line"></div>
+        </section>
+      </a>
+    </section>
+
+    <footer>Copyright © 2025 by Jitric, Ltd. All rights reserved.</footer>
+  </body>
+</html>

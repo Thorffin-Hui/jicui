@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href=" {{ url_for('static', filename='user_form_followed.css') }}"
+    />
+    <title>溯源结果</title>
+  </head>
+  <body>
+    <nav>
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">返回首页</a></li>
+        <li>欢迎, {{ username }}</li>
+      </ul>
+    </nav>
+
+    <div class="metering-management-system">
+      <section class="show-info device-info">
+        <h2>设备基本信息</h2>
+        <ul>
+          <li>
+            管理编号:
+            <div>{{device.management_number}}</div>
+          </li>
+          <li>
+            设备名称:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            设备型号:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            出场编号:
+            <div>{{device.manufacturing_number}}</div>
+          </li>
+          <li>
+            所属部门:
+            <div>{{device.department}}</div>
+          </li>
+          <li>
+            备注:
+            <div>{{device.remark}}</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="show-info certificate-base-info">
+        <h2>证书基础信息</h2>
+        <ul>
+          <li>
+            证书编号:
+            <div>{{cert.certificate_number}}</div>
+          </li>
+          <li>
+            溯源机构:
+            <div>{{cert.traceability_agency}}</div>
+          </li>
+          <li>
+            溯源日期:
+            <div>{{cert.traceability_date}}</div>
+          </li>
+          <li>
+            溯源有效期至:
+            <div>{{cert.traceability_expiry}}</div>
+          </li>
+          <li>
+            是否属于强检:
+            <div>{{cert.is_strong_check}}</div>
+          </li>
+          <li>
+            证书性质:
+            <div>{{cert.certificate_nature}}</div>
+          </li>
+          <li>
+            是否由授权证书号或认可标:
+            <div>{{cert.has_authorization}}</div>
+          </li>
+          <li>
+            本次溯源的技术标准:
+            <div>{{cert.technical_standard}}</div>
+          </li>
+          <li>
+            证书附件:
+            <div>显示输入的内容</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="traceability-info">
+        <h2>项目溯源信息</h2>
+        <div>
+          <section class="traceability-section traceability-required">
+            <h3>溯源要求</h3>
+            <ul>
+              <li><div></div></li>
+              <li><h3>项目名称</h3></li>
+              <li><h3>校准点/校准范围</h3></li>
+              <li><h3>准确度等级/最大允许误差/测量不确定度</h3></li>
+              {% for trace in traces %}
+              <li class="count">{{ loop.index }}.</li>
+              <li class="show-required">{{trace.program_name}}</li>
+              <li class="show-required">{{trace.calibrated_point}}</li>
+              <li class="show-required">{{trace.accuracy_level}}</li>
+              {% endfor %}
+            </ul>
+          </section>
+
+          <section class="traceability-section traceability-result">
+            <h3>溯源结果</h3>
+            <form id="form-container" method="POST">
+              <ul>
+                <li><h3>校准点/校准范围</h3></li>
+                <li><h3>准确度等级/最大允许误差/测量不确定度</h3></li>
+                <li><h3>结论</h3></li>
+                <li><h3>备注</h3></li>
+                {% for trace in traces %}
+
+                <li>
+                  <input
+                    type="text"
+                    name="calibrated-point-{{ loop.index }}"
+                    placeholder="请输入结果"
+                  />
+                </li>
+                <li>
+                  <input
+                    type="text"
+                    name="accuracy-level-{{ loop.index }}"
+                    placeholder="请输入结果"
+                  />
+                </li>
+                <li>
+                  <input
+                    type="text"
+                    name="conclusion-{{ loop.index }}"
+                    placeholder="请输入结果"
+                  />
+                </li>
+                <li>
+                  <input
+                    type="text"
+                    name="remark-{{ loop.index }}"
+                    placeholder="请输入结果"
+                  />
+                </li>
+                {% endfor %}
+              </ul>
+            </form>
+          </section>
+        </div>
+      </section>
+      <button class="form-container-sumbit" type="submit" form="form-container">
+        提交
+      </button>
+    </div>
+  </body>
+</html>

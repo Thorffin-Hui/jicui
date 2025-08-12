@@ -1,0 +1,377 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Navigation - 保持原有颜色 */
+nav {
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+  border-end-end-radius: 28px;
+  border-end-start-radius: 28px;
+  box-shadow: 0 4px 20px rgba(113, 191, 68, 0.3);
+}
+
+.title {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Main Container */
+.metering-management-system {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ===== 展示区域样式 ===== */
+/* 设备基本信息展示区域 */
+.show-info {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(113, 191, 68, 0.1);
+  border: 1px solid rgba(113, 191, 68, 0.1);
+  position: relative;
+}
+
+.show-info::before {
+  content: "📋 信息展示";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.show-info h2 {
+  color: #71bf44;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.show-info ul {
+  list-style: none;
+  font-size: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+  width: 100%;
+}
+
+.show-info ul li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.show-info ul li::before {
+  content: attr(data-label);
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.show-info ul li div {
+  background: rgba(240, 248, 240, 0.8);
+  color: #333;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(113, 191, 68, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.show-info ul li div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(113, 191, 68, 0.1);
+}
+
+/* 证书基础信息展示区域 */
+.certificate-base-info {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(113, 191, 68, 0.1);
+  border: 1px solid rgba(113, 191, 68, 0.1);
+  position: relative;
+}
+
+.certificate-base-info::before {
+  content: "📄 证书信息展示";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== 溯源信息区域 ===== */
+.traceability-info {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(113, 191, 68, 0.1);
+  border: 1px solid rgba(113, 191, 68, 0.1);
+  position: relative;
+}
+
+.traceability-info::before {
+  content: "📊 溯源信息";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.traceability-info h2 {
+  color: #71bf44;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.traceability-info div {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* 溯源要求区域 */
+.traceability-section {
+  flex: 1;
+  min-width: 350px;
+  background: rgba(240, 248, 240, 0.8);
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid rgba(113, 191, 68, 0.2);
+}
+
+.traceability-section h3 {
+  color: #71bf44;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.traceability-section ul {
+  list-style: none;
+  font-size: 16px;
+  display: grid;
+  gap: 15px;
+  width: 100%;
+  margin-top: 20px;
+  align-items: center;
+  justify-items: center;
+}
+
+.traceability-required ul {
+  grid-template-columns: 80px 1fr 1fr 1fr;
+}
+
+.traceability-result ul {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.traceability-section ul li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.traceability-section ul li h3 {
+  color: #71bf44;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-align: center;
+}
+
+.traceability-info ul li input,
+.show-required {
+  background: rgba(255, 255, 255, 0.9);
+  width: 100%;
+  min-height: 40px;
+  color: #333;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 2px solid rgba(113, 191, 68, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.traceability-info ul li input:focus {
+  outline: none;
+  border-color: #71bf44;
+  box-shadow: 0 0 0 3px rgba(113, 191, 68, 0.1);
+  transform: translateY(-1px);
+}
+
+.show-required {
+  background: rgba(240, 248, 240, 0.8);
+  color: #333;
+  font-weight: 500;
+}
+
+.traceability-section ul li.count {
+  background: rgba(113, 191, 68, 0.1);
+  color: #71bf44;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 10px;
+  border: none;
+  box-shadow: none;
+}
+
+/* Submit Button */
+.form-container-sumbit {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 20px 50px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(113, 191, 68, 0.3);
+  margin: 30px auto;
+  display: block;
+  min-width: 150px;
+}
+
+.form-container-sumbit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(113, 191, 68, 0.4);
+}
+
+.form-container-sumbit:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .metering-management-system {
+    padding: 0 15px;
+    margin: 20px auto;
+  }
+
+  .show-info,
+  .traceability-info {
+    padding: 25px;
+  }
+
+  .show-info ul {
+    grid-template-columns: 1fr;
+  }
+
+  .traceability-info div {
+    flex-direction: column;
+  }
+
+  .traceability-required ul,
+  .traceability-result ul {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .form-container-sumbit {
+    width: 100%;
+    max-width: 300px;
+  }
+}

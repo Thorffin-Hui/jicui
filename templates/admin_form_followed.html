@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>其它信息及结论</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href=" {{ url_for('static', filename='admin_form_followed.css') }}"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="/">返回首页</a></li>
+        <li>欢迎, {{ username }}</li>
+      </ul>
+    </nav>
+
+    <div class="metering-management-system">
+      <section class="show-info device-info">
+        <h2>设备基本信息</h2>
+        <ul>
+          <li>
+            管理编号:
+            <div>{{device.management_number}}</div>
+          </li>
+          <li>
+            设备名称:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            设备型号:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            出场编号:
+            <div>{{device.manufacturing_number}}</div>
+          </li>
+          <li>
+            所属部门:
+            <div>{{device.department}}</div>
+          </li>
+          <li>
+            备注:
+            <div>{{device.remark}}</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="traceability-info">
+        <h2>项目溯源信息</h2>
+        <div>
+          <section class="traceability-section traceability-required">
+            <h3>溯源要求</h3>
+            <ul>
+              <li><div></div></li>
+              <li><h3>项目名称</h3></li>
+              <li><h3>校准点/校准范围</h3></li>
+              <li><h3>准确度等级/最大允许误差/测量不确定度</h3></li>
+              {% for trace in traces %}
+              <div class="count">{{ loop.index }}.</div>
+              <li class="show-required">{{trace.program_name}}</li>
+              <li class="show-required">{{trace.calibrated_point}}</li>
+              <li class="show-required">{{trace.accuracy_level}}</li>
+              {% endfor %}
+            </ul>
+          </section>
+
+          <section class="traceability-section traceability-result">
+            <h3>溯源结果</h3>
+            <ul>
+              <li><h3>校准点/校准范围</h3></li>
+              <li><h3>准确度等级/最大允许误差/测量不确定度</h3></li>
+              <li><h3>结论</h3></li>
+              <li><h3>备注</h3></li>
+              {% for result in results %}
+              <li>{{result.calibrated_point}}</li>
+              <li>{{result.accuracy_level}}</li>
+              <li>{{result.conclusion}}</li>
+              <li>{{result.remark}}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="show-info certificate-base-info">
+        <h2>证书基础信息</h2>
+        <ul>
+          <li>
+            证书编号:
+            <div>{{cert.certificate_number}}</div>
+          </li>
+          <li>
+            溯源机构:
+            <div>{{cert.traceability_agency}}</div>
+          </li>
+          <li>
+            溯源日期:
+            <div>{{cert.traceability_date}}</div>
+          </li>
+          <li>
+            溯源有效期至:
+            <div>{{cert.traceability_expiry}}</div>
+          </li>
+          <li>
+            是否属于强检:
+            <div>{{cert.is_strong_check}}</div>
+          </li>
+          <li>
+            证书性质:
+            <div>{{cert.certificate_nature}}</div>
+          </li>
+          <li>
+            是否由授权证书号或者认可标:
+            <div>{{cert.has_authorization}}</div>
+          </li>
+          <li>
+            本次溯源的技术标准:
+            <div>{{cert.technical_standard}}</div>
+          </li>
+          <li>
+            证书附件:
+            <div>显示输入的内容</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="other-info">
+        <h3>其它信息及结论</h3>
+        <form
+          action="{{ url_for('admin_form_followed', device_id=device.id) }}"
+          id="form-container"
+          enctype="multipart/form-data"
+          method="POST"
+        >
+          <div>
+            <label>上述溯源项目是否全部在该机构授权或认可范围之内:</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="authorize-check"
+                  value="True"
+                />是</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="authorize-check"
+                  value="False"
+                />否</label
+              >
+            </div>
+          </div>
+          <div>
+            <label>计量确认依据:</label>
+            <div><input type="text" name="measurement-confirm-basis" /></div>
+          </div>
+          <div>
+            <label>校准因子/参数更新情况:</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="calibration-factor"
+                  value="need-update"
+                />需要更新</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="calibration-factor"
+                  value="no-update"
+                />无需更新</label
+              >
+            </div>
+          </div>
+          <div>
+            <label>确认结论:</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="confirm-conclusion"
+                  value="qualified"
+                />合格/满足使用要求</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="confirm-conclusion"
+                  value="traceable"
+                />按溯源结果使用</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="confirm-conclusion"
+                  value="limited"
+                />限用</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="confirm-conclusion"
+                  value="unqualified"
+                />不合格/不满足使用要求</label
+              >
+            </div>
+          </div>
+        </form>
+      </section>
+      <div class="button-container">
+        <button
+          class="form-container-reject"
+          type="button"
+          onclick="submitForm('rejected')"
+        >
+          驳回
+        </button>
+        <button
+          class="form-container-sumbit"
+          type="button"
+          onclick="submitForm('approved')"
+        >
+          批准
+        </button>
+      </div>
+    </div>
+    <script src="{{url_for('static', filename='admin_form_followed.js')}}"></script>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设备与溯源信息</title>
+    <!-- 使用 url_for 来链接 static 文件夹下的 CSS 文件 -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='user_form.css') }}"
+    />
+    <script>
+      let recordCount = 1;
+
+      function addRecord() {
+        recordCount++;
+        document.getElementById("record-count").value = recordCount;
+
+        const wrapper = document.getElementById("input-wrapper");
+
+        const newGroup = document.createElement("div");
+        newGroup.className = `content content-${recordCount}`; // 👈 关键行！
+        console.log(newGroup.className);
+
+        newGroup.innerHTML = `
+        <label>${recordCount}. </label>
+              <input
+                class="traceability-input"
+                type="text"
+                name="program-name-${recordCount}"
+              />
+              <input
+                class="traceability-input"
+                type="text"
+                name="calibrated-point-${recordCount}"
+              />
+              <input
+                class="traceability-input"
+                type="text"
+                name="accuracy-level-${recordCount}"
+              />
+        `;
+        wrapper.appendChild(newGroup);
+      }
+
+      // 删除记录
+      function removeRecord() {
+        const wrapper = document.getElementById("input-wrapper");
+        console.log(`${recordCount}`);
+        const lastGroup = wrapper.querySelector(`.content-${recordCount}`);
+        console.log(lastGroup);
+        if (lastGroup) {
+          wrapper.removeChild(lastGroup);
+          recordCount--;
+          document.getElementById("record-count").value = recordCount;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">返回首页</a></li>
+        <li>欢迎 {{ username }}</li>
+      </ul>
+    </nav>
+
+    <form id="form-container" method="POST">
+      <div class="metering-management-system">
+        <div class="device-info">
+          <div class="top-title">
+            <h2>设备基本信息</h2>
+            <h3><a href="#">添加数据</a></h3>
+          </div>
+          <ul class="device-input">
+            <li>
+              <label for="management_number">管理编号:</label>
+              <input
+                type="text"
+                name="management_number"
+                placeholder="请输入管理编号"
+              />
+            </li>
+
+            <li>
+              <label for="device_name">设备名称:</label>
+              <input
+                type="text"
+                name="device_name"
+                placeholder="请输入设备名称"
+              />
+            </li>
+
+            <li>
+              <label for="device_type">设备型号:</label>
+              <input
+                type="text"
+                name="device_type"
+                placeholder="请输入设备型号"
+              />
+            </li>
+
+            <li>
+              <label for="manufacturing_number">出厂编号:</label>
+              <input
+                type="text"
+                name="manufacturing_number"
+                placeholder="请输入出厂编号"
+              />
+            </li>
+
+            <li>
+              <label for="department">所属部门:</label>
+              <input
+                type="text"
+                name="department"
+                placeholder="请输入所属部门"
+              />
+            </li>
+            <li>
+              <label for="remark">备注:</label>
+              <input type="text" name="remark" placeholder="请填写相关备注" />
+            </li>
+          </ul>
+          <button class="auto-fill">自动填充</button>
+        </div>
+
+        <div class="program-info">
+          <h2>项目溯源信息</h2>
+          <div id="traceability-info" class="traceability-info">
+            <div class="program-name">
+              <div></div>
+              <h3>项目名称</h3>
+              <h3>校准点/校准范围</h3>
+              <h3>准确度等级/最大允许误差/测量不确定度</h3>
+            </div>
+            <div class="program-content" id="input-wrapper">
+              <div class="content content-1">
+                <label>1. </label>
+                <input
+                  class="traceability-input"
+                  type="text"
+                  name="program-name-1"
+                />
+                <input
+                  class="traceability-input"
+                  type="text"
+                  name="calibrated-point-1"
+                />
+                <input
+                  class="traceability-input"
+                  type="text"
+                  name="accuracy-level-1"
+                />
+              </div>
+            </div>
+          </div>
+          <input
+            type="hidden"
+            name="record-count"
+            id="record-count"
+            value="1"
+          />
+          <!-- 按钮反应 -->
+          <div class="button-respond">
+            <button
+              type="button"
+              onclick="addRecord()"
+              class="traceability-button"
+            >
+              添加记录
+            </button>
+            <button
+              type="button"
+              onclick="removeRecord()"
+              class="traceability-button"
+            >
+              删除记录
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <button class="form-container-sumbit" type="submit" form="form-container">
+      提交
+    </button>
+  </body>
+</html>

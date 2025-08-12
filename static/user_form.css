@@ -1,0 +1,387 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Navigation - 保持原有颜色 */
+.navbar {
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+  border-end-end-radius: 28px;
+  border-end-start-radius: 28px;
+  box-shadow: 0 4px 20px rgba(113, 191, 68, 0.3);
+}
+
+.title {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Main Container */
+.metering-management-system {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 设备基本信息部分 */
+.device-info {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(113, 191, 68, 0.1);
+  border: 1px solid rgba(113, 191, 68, 0.1);
+}
+
+.top-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(113, 191, 68, 0.1);
+}
+
+.top-title h2 {
+  color: #71bf44;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.top-title a {
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(113, 191, 68, 0.3);
+}
+
+.top-title a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(113, 191, 68, 0.4);
+}
+
+.device-input {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+  width: 100%;
+}
+
+.device-input li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-input li label {
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input {
+  padding: 15px 20px;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+}
+
+input:focus {
+  outline: none;
+  border-color: #71bf44;
+  box-shadow: 0 0 0 3px rgba(113, 191, 68, 0.1);
+  transform: translateY(-1px);
+}
+
+input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+.auto-fill {
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(113, 191, 68, 0.3);
+  align-self: center;
+}
+
+.auto-fill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(113, 191, 68, 0.4);
+}
+
+/* 溯源项目信息部分 */
+.program-info {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(113, 191, 68, 0.1);
+  border: 1px solid rgba(113, 191, 68, 0.1);
+}
+
+.program-info h2 {
+  color: #71bf44;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.traceability-info {
+  background: rgba(240, 248, 240, 0.8);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.program-name {
+  display: grid;
+  grid-template-columns: 50px 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(113, 191, 68, 0.1);
+  border-radius: 10px;
+  font-weight: 600;
+  color: #71bf44;
+}
+
+.program-name h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.program-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 50px 1fr 1fr 1fr;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(113, 191, 68, 0.1);
+}
+
+.content label {
+  font-weight: 600;
+  color: #71bf44;
+  text-align: center;
+}
+
+.traceability-input {
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.traceability-input:focus {
+  outline: none;
+  border-color: #71bf44;
+  box-shadow: 0 0 0 3px rgba(113, 191, 68, 0.1);
+}
+
+.button-respond {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.traceability-button {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 25px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.traceability-button:first-child {
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  box-shadow: 0 4px 15px rgba(113, 191, 68, 0.3);
+}
+
+.traceability-button:last-child {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.traceability-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.traceability-button:active {
+  transform: translateY(0);
+}
+
+/* Submit Button */
+.form-container-sumbit {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 20px 50px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(113, 191, 68, 0.3);
+  margin: 30px auto;
+  display: block;
+}
+
+.form-container-sumbit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(113, 191, 68, 0.4);
+}
+
+.form-container-sumbit:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .metering-management-system {
+    padding: 0 15px;
+    margin: 20px auto;
+  }
+
+  .device-info,
+  .program-info {
+    padding: 25px;
+  }
+
+  .device-input {
+    grid-template-columns: 1fr;
+  }
+
+  .program-name,
+  .content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .button-respond {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .traceability-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Animation for new content */
+.content {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

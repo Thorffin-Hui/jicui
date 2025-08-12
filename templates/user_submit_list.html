@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户提交记录</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href=" {{ url_for('static', filename='user_submit_list.css') }}"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="/">返回首页</a></li>
+        <li>欢迎 {{ username }}</li>
+      </ul>
+    </nav>
+    <section class="list-container">
+      <h1>提交记录</h1>
+      <div class="titles">
+        <h3>提交人</h3>
+        <h3>提交日期</h3>
+        <h3>状态</h3>
+      </div>
+      <section class="lists">
+        {% for device in devices %} {% if device.state == 'in-review' %}
+        <div class="list in-review">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>审核中</p>
+        </div>
+        {% elif device.state == 'need-review' %}
+        <a
+          href="{{ url_for('admin_form', device_id=device.id) }}"
+          class="list need-review"
+        >
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>待审核</p>
+        </a>
+        {% elif device.state == 'approved-1' %}
+        <a
+          href="{{ url_for('user_form_followed', device_id=device.id) }}"
+          class="list approved-1"
+        >
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>第一次审核通过</p>
+        </a>
+        {% elif device.state == 'rejected-1' %}
+        <div class="list rejected-1">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>第一次审核驳回</p>
+        </div>
+        {% elif device.state == 'need-post' %}
+        <div class="list need-post">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>待第二次提交</p>
+        </div>
+        {% elif device.state == 'in-review-2' %}
+        <div class="list in-review-2">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>审核中</p>
+        </div>
+        {% elif device.state == 'need-review-2' %}
+        <a
+          href="{{ url_for('admin_form_followed', device_id=device.id) }}"
+          class="list need-review-2"
+        >
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>待审核</p>
+        </a>
+        {% elif device.state == 'rejected-2' %}
+        <div class="list rejected-2">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>第二次审核驳回</p>
+        </div>
+        {% elif device.state == 'done' %}
+        <a
+          href="{{ url_for('show_form', device_id=device.id) }}"
+          class="list done"
+        >
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>计量完成</p>
+        </a>
+        {% else %}
+        <div class="list error">
+          <p>{{ device.user.username }}</p>
+          <p>{{ device.created_at }}</p>
+          <p>出错啦！</p>
+        </div>
+        {% endif %} {% endfor %}
+      </section>
+    </section>
+  </body>
+</html>

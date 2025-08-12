@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>证书基础信息</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href=" {{ url_for('static', filename='admin_form.css') }}"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">返回首页</a></li>
+        <li>欢迎, {{ username }}</li>
+      </ul>
+    </nav>
+
+    <div class="metering-management-system">
+      <section class="device-info">
+        <h2>设备基本信息</h2>
+        <ul>
+          <li>
+            管理编号:
+            <div>{{device.management_number}}</div>
+          </li>
+          <li>
+            设备名称:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            设备型号:
+            <div>{{device.device_name}}</div>
+          </li>
+          <li>
+            出厂编号:
+            <div>{{device.manufacturing_number}}</div>
+          </li>
+          <li>
+            所属部门:
+            <div>{{device.department}}</div>
+          </li>
+          <li>
+            备注:
+            <div>{{device.remark}}</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="program-info">
+        <h2>项目溯源信息</h2>
+        <ul class="traceability-info">
+          <li><div></div></li>
+          <li><h3>项目名称</h3></li>
+          <li><h3>校准点/校准范围</h3></li>
+          <li><h3>准确度等级/最大允许误差/测量不确定度</h3></li>
+
+          {% for trace in traces %}
+          <li class="count">{{ loop.index }}.</li>
+          <li>{{trace.program_name}}</li>
+          <li>{{trace.calibrated_point}}</li>
+          <li>{{trace.accuracy_level}}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="certificate-base-info">
+        <h2>证书基础信息</h2>
+        <form
+          action="{{ url_for('admin_form', device_id=device.id) }}"
+          id="form-container"
+          enctype="multipart/form-data"
+          method="POST"
+        >
+          <div>
+            <label for="certificate-number">证书编号</label>
+            <input type="text" name="certificate-number" />
+          </div>
+          <div>
+            <label for="traceability-agency">溯源机构</label>
+            <input type="text" name="traceability-agency" />
+          </div>
+          <div>
+            <label for="traceability-date">溯源日期</label>
+            <input type="date" name="traceability-date" />
+          </div>
+          <div>
+            <label for="traceability-expiry">溯源有效期至</label>
+            <input type="date" name="traceability-expiry" />
+          </div>
+          <div>
+            <label>是否属于强检</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="strong-check"
+                  value="True"
+                />是</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="strong-check"
+                  value="False"
+                />否</label
+              >
+            </div>
+          </div>
+          <div>
+            <label>证书性质</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="certificate-nature"
+                  value="calibration"
+                />校准</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="certificate-nature"
+                  value="verification"
+                />检定</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="certificate-nature"
+                  value="other"
+                />其它</label
+              >
+            </div>
+          </div>
+          <div>
+            <label>是否由授权证书号或认可标识</label>
+            <div class="radio">
+              <label
+                ><input
+                  type="radio"
+                  name="authorization"
+                  value="True"
+                />是</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="authorization"
+                  value="False"
+                />否</label
+              >
+            </div>
+          </div>
+          <div>
+            <label for="technical-standard">本次溯源的技术标准</label>
+            <input type="text" name="technical-standard" />
+          </div>
+          <div>
+            <label for="certificate-attachment">证书附件</label>
+            <div class="attachment">
+              <input
+                type="file"
+                name="certificate-attachment"
+                accept=".pdf,.doc,.docx,.jpg,.png"
+                multiple
+              />
+            </div>
+          </div>
+        </form>
+      </section>
+      <div class="button-container">
+        <button
+          class="form-container-reject"
+          type="button"
+          onclick="rejectDevice()"
+        >
+          驳回
+        </button>
+        <button
+          class="form-container-sumbit"
+          type="submit"
+          onclick="approveDevice()"
+          form="form-container"
+        >
+          批准
+        </button>
+      </div>
+    </div>
+    <script src="{{url_for('static', filename='admin_form.js')}}"></script>
+  </body>
+</html>

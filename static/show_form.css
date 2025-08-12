@@ -1,0 +1,443 @@
+/* Reset & 基础 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f6fff6 0%, #e8f5e8 100%);
+  color: #2d3a2d;
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+/* 导航栏 */
+nav {
+  background: linear-gradient(135deg, #71bf44 0%, #00b2a5 100%);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 6px 24px rgba(113, 191, 68, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 500;
+}
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px rgba(0, 178, 165, 0.12);
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* 主容器 */
+.metering-management-system {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* 卡片式展示区域 */
+.show-info,
+.certificate-base-info,
+.traceability-info {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(113, 191, 68, 0.08);
+  border: 1px solid #e3f2e1;
+  padding: 38px 32px;
+  position: relative;
+  margin-bottom: 0;
+  transition: box-shadow 0.3s;
+}
+
+.show-info:hover,
+.certificate-base-info:hover,
+.traceability-info:hover {
+  box-shadow: 0 12px 40px rgba(113, 191, 68, 0.16);
+}
+
+/* 卡片顶部标签 */
+.show-info::before,
+.certificate-base-info::before,
+.traceability-info::before {
+  position: absolute;
+  top: -18px;
+  left: 24px;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  color: #fff;
+  padding: 6px 18px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(113, 191, 68, 0.12);
+}
+
+.show-info::before {
+  content: "📋 信息展示";
+}
+.certificate-base-info::before {
+  content: "📄 证书信息展示";
+}
+.traceability-info::before {
+  content: "📊 溯源信息";
+}
+
+/* 标题 */
+.show-info h2,
+.traceability-info h2,
+.certificate-base-info h2 {
+  color: #71bf44;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* 信息列表 */
+.show-info ul,
+.certificate-base-info ul {
+  list-style: none;
+  font-size: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 22px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.show-info ul li,
+.certificate-base-info ul li {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-bottom: 1px solid #f0f8f0;
+  padding-bottom: 8px;
+}
+
+.show-info ul li:last-child,
+.certificate-base-info ul li:last-child {
+  border-bottom: none;
+}
+
+.show-info ul li::before,
+.certificate-base-info ul li::before {
+  content: attr(data-label);
+  font-weight: 600;
+  color: #5a7c5a;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.show-info ul li div,
+.certificate-base-info ul li div {
+  background: #f6fff6;
+  color: #333;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #e3f2e1;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  font-weight: 500;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.show-info ul li div:hover,
+.certificate-base-info ul li div:hover {
+  box-shadow: 0 4px 16px rgba(113, 191, 68, 0.1);
+  transform: translateY(-2px);
+}
+
+/* 溯源信息区域 */
+.traceability-info div {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.traceability-section {
+  flex: 1;
+  min-width: 340px;
+  background: #f6fff6;
+  border-radius: 15px;
+  padding: 24px;
+  border: 1px solid #e3f2e1;
+  box-shadow: 0 2px 12px rgba(113, 191, 68, 0.06);
+}
+
+.traceability-section h3 {
+  color: #00b2a5;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.traceability-section ul {
+  list-style: none;
+  font-size: 16px;
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  margin-top: 12px;
+  align-items: center;
+  justify-items: center;
+}
+
+.traceability-required ul {
+  grid-template-columns: 80px 1fr 1fr 1fr;
+}
+
+.traceability-result ul {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.traceability-section ul li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+
+.traceability-section ul li h3 {
+  color: #71bf44;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-align: center;
+}
+
+.traceability-info ul li input,
+.show-required {
+  background: #fff;
+  width: 100%;
+  min-height: 38px;
+  color: #333;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #e3f2e1;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.traceability-info ul li input:focus {
+  outline: none;
+  border-color: #71bf44;
+  box-shadow: 0 0 0 3px rgba(113, 191, 68, 0.1);
+  transform: translateY(-1px);
+}
+
+.show-required {
+  background: #f6fff6;
+  color: #333;
+  font-weight: 500;
+}
+
+.traceability-section ul li.count {
+  background: #e3f2e1;
+  color: #71bf44;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px;
+  border: none;
+  box-shadow: none;
+}
+
+/* 表单区域 */
+
+.other-info {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(113, 191, 68, 0.08);
+  border: 1px solid #e3f2e1;
+  padding: 32px 28px;
+  margin-top: 0;
+}
+
+.other-info h3 {
+  color: #00b2a5;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: left;
+  letter-spacing: 1px;
+}
+
+#form-container label {
+  font-weight: 600;
+  color: #2d3a2d;
+  margin-bottom: 6px;
+  display: block;
+  font-size: 15px;
+}
+
+#form-container input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #e3f2e1;
+  background: #f6fff6;
+  font-size: 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#form-container input[type="text"]:focus {
+  border-color: #00b2a5;
+  box-shadow: 0 0 0 3px rgba(0, 178, 165, 0.1);
+}
+
+.radio {
+  display: flex;
+  gap: 24px;
+  margin: 8px 0 16px 0;
+}
+
+.radio label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: #333;
+  background: #f6fff6;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.radio label:hover {
+  background: #e3f2e1;
+}
+
+/* 按钮区域 */
+.button-container {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.form-container-sumbit,
+.form-container-reject {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 16px 44px;
+  border-radius: 28px;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #71bf44, #00b2a5);
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s, background 0.2s;
+  box-shadow: 0 6px 22px rgba(113, 191, 68, 0.22);
+  margin: 0;
+  min-width: 140px;
+  letter-spacing: 1px;
+}
+
+.form-container-reject {
+  background: linear-gradient(135deg, #e74c3c, #f39c12);
+}
+
+.form-container-sumbit:hover,
+.form-container-reject:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 36px rgba(113, 191, 68, 0.28);
+}
+
+.form-container-sumbit:active,
+.form-container-reject:active {
+  transform: translateY(-1px);
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+  .metering-management-system {
+    padding: 0 10px;
+    gap: 24px;
+  }
+  nav {
+    padding: 16px 18px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .nav-links {
+    gap: 18px;
+  }
+  .show-info,
+  .certificate-base-info,
+  .traceability-info,
+  .other-info {
+    padding: 18px 10px;
+  }
+  .show-info ul,
+  .certificate-base-info ul {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .traceability-info div {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .traceability-required ul,
+  .traceability-result ul {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .button-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .form-container-sumbit,
+  .form-container-reject {
+    width: 100%;
+    max-width: 320px;
+  }
+}

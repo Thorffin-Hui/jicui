@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户管理</title>
+  </head>
+  <body>
+    <h1>用户列表</h1>
+    <table>
+      <tr>
+        <th>序号</th>
+        <th>用户名</th>
+        <th>部门</th>
+        <th>管理员</th>
+      </tr>
+      {% for user in users %}
+      <tr>
+        <td>{{ loop.index}}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.department }}</td>
+        <td>{{ '是' if user.is_admin else '否' }}</td>
+        <td>
+          <form
+            action="{{ url_for('users_manage') }}"
+            method="POST"
+            style="display: inline"
+          >
+            <input type="hidden" name="user_id" value="{{ user.id }}" />
+            <button type="submit" onclick="return confirm('确定删除该用户吗?')">
+              删除
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

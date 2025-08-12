@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户登录</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',
+    filename='login.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="name">江苏集萃集成电路应用技术创新中心</div>
+      <a class="href-index" href="{{ url_for('index') }}">返回首页</a>
+    </nav>
+
+    <div class="login_container">
+      <img
+        src="{{ url_for('static', filename='/image/logo.png') }}"
+        alt="Logo"
+        class="img-logo"
+        height="120"
+      />
+      <h2>欢迎回来</h2>
+      <form method="POST">
+        <div>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            placeholder="用户名"
+          />
+        </div>
+        <div>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            placeholder="密码"
+          />
+        </div>
+        <div>
+          <button type="submit" class="btn-primary">登录</button>
+        </div>
+      </form>
+      <aside>还没账号？请联系管理员创建账号</aside>
+    </div>
+  </body>
+</html>
