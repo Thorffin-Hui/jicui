@@ -12,15 +12,20 @@ function rejectDevice() {
   const deviceId = getDeviceIdFromURL(); // 获取设备ID
   const url = `/admin_form/${deviceId}`; // 使用设备ID构建 URL
 
+  const jsonData = {
+    state: "rejected", // 設備狀態為批准
+  };
+
+  const formData = new FormData();
+
+  // 將所有文字作為一個 JSON 字串附加
+  // 後端將可以透過 'metadata' 這個鍵來獲取這個字串
+  formData.append("metadata", JSON.stringify(jsonData));
+
   // 发送 JSON 请求
   fetch(url, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      state: "rejected", // 设备状态为 驳回
-    }),
+    body: formData,
   })
     .then((response) => {
       if (response.ok) {
@@ -77,7 +82,6 @@ function approveDevice() {
   };
 
   console.log(jsonData);
-
   // --- 3. 建立 FormData 並附加資料 ---
   const formData = new FormData();
 

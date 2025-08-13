@@ -73,7 +73,7 @@ def login():
             
             #分层管理员和用户
             if user.is_admin:
-                return redirect('/')
+                return redirect('user_submit_list')
             else:
                 return redirect('user_form')
         else:
@@ -560,25 +560,7 @@ def show_form(device_id):
     traceabilityresult = TraceabilityResult.query.filter_by(device_id=device_id).all()
     print(f"找到 {len(traceabilityresult)} 条溯源结果记录:")
 
-    if request.method == 'POST':
-        
-        # 处理布尔字段 - 使用 'in' 检查复选框是否被选中
-        is_authorize_check = request.form.get('authorize-check') =='True'
-        is_calibration_factor = request.form.get('calibration-factor') == 'need-update'
-            
-        other_info_conclusion= OtherInfoConclusion(
-                user_id = current_user.id,
-                device_id = device_id,
-                is_authorize_check = is_authorize_check,
-                measurement_confirm_basis = request.form['measurement-confirm-basis'],
-                is_calibration_factor = is_calibration_factor,
-                confirm_conclusion = request.form['confirm-conclusion'],
-            )
-        db.session.add(other_info_conclusion)
-        db.session.commit()
-
-        flash('创建成功!', 'success')
-        return redirect('/')
+    other_info = OtherInfoConclusion.query.filter_by(device_id=device_id).first()
 
     # GET请求显示设备信息和溯源记录
     return render_template(
@@ -586,7 +568,8 @@ def show_form(device_id):
             device=device, 
             traces=traceabilities,
             cert=cert,
-            results=traceabilityresult
+            results=traceabilityresult,
+            other = other_info
             )
 
 
