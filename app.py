@@ -257,6 +257,40 @@ def user_form():
     # GET请求时渲染模板
     return render_template('user_form.html', username=session['username'])
 
+#配置增加auto-fill-data的路由
+@app.route('/add_auto_fill_data', methods=['GET', 'POST'])
+def add_auto_fill_data():
+
+    if request.method == 'POST':
+        json_file_path = 'static/data/auto-fill.json'
+        try:
+            # 获取前端发送的JSON数据
+            new_data = request.get_json()
+
+            if not new_data or 'management_number' not in new_data:
+                return jsonify({'success': False, 'message': 'Invalid data'}), 400
+
+            # 读取现有JSON文件
+            with open(json_file_path, 'r', encoding='utf-8') as f:
+                existing_data = json.load(f)
+
+            # 检查是否已存在同管理编号的记录
+            if any(item['management_number'] == new_data['management_number'] for item in existing_data):
+                return jsonify({'success': False, 'message': '管理编号已存在'}), 409
+
+            # 将新数据添加到列表
+            existing_data.append(new_data)
+
+            # 写回JSON文件
+            with open(json_file_path, 'w', encoding='utf-8') as f:
+                json.dump(existing_data, f, ensure_ascii=False, indent=2)
+
+            return jsonify({'success': True, 'message': '数据已成功写入'}), 200
+
+        except Exception as e:
+            print(f"Error: {e}")
+            return jsonify({'success': False, 'message': '服务器错误'}), 500
+    return render_template('add_auto_fill_data.html')
 
 # 2. 管理员审核+填写
 

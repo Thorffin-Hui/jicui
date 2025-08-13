@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>add_auto_fill_data</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='add_auto_fill_data.css')}}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="title">计量管理系统</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">返回首页</a></li>
+        <li>欢迎 {{ username }}</li>
+      </ul>
+    </nav>
+
+    <form id="form-container" method="POST">
+      <div class="metering-management-system">
+        <div class="device-info">
+          <div class="top-title">
+            <h2>设备基本信息</h2>
+          </div>
+          <ul class="device-input">
+            <li>
+              <label for="management_number">管理编号:</label>
+              <input
+                type="text"
+                name="management_number"
+                placeholder="请输入管理编号"
+              />
+            </li>
+
+            <li>
+              <label for="device_name">设备名称:</label>
+              <input
+                type="text"
+                name="device_name"
+                placeholder="请输入设备名称"
+              />
+            </li>
+
+            <li>
+              <label for="device_type">设备型号:</label>
+              <input
+                type="text"
+                name="device_type"
+                placeholder="请输入设备型号"
+              />
+            </li>
+
+            <li>
+              <label for="manufacturing_number">出厂编号:</label>
+              <input
+                type="text"
+                name="manufacturing_number"
+                placeholder="请输入出厂编号"
+              />
+            </li>
+
+            <li>
+              <label for="department">所属部门:</label>
+              <input
+                type="text"
+                name="department"
+                placeholder="请输入所属部门"
+              />
+            </li>
+            <li>
+              <label for="remark">备注:</label>
+              <input type="text" name="remark" placeholder="请填写相关备注" />
+            </li>
+          </ul>
+          <div class="btn">
+            <button class="auto-fill">增加到auto-fill.json</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const autoFillButton = document.querySelector(".auto-fill");
+        const form = document.getElementById("form-container");
+
+        autoFillButton.addEventListener("click", async (event) => {
+          event.preventDefault(); // 阻止表单默认提交
+
+          // 收集表单数据
+          const formData = {
+            management_number: form.querySelector(
+              'input[name="management_number"]'
+            ).value,
+            device_name: form.querySelector('input[name="device_name"]').value,
+            device_type: form.querySelector('input[name="device_type"]').value,
+            manufacturing_number: form.querySelector(
+              'input[name="manufacturing_number"]'
+            ).value,
+            department: form.querySelector('input[name="department"]').value,
+            remark: form.querySelector('input[name="remark"]').value,
+          };
+
+          // 检查管理编号是否为空
+          if (!formData.management_number) {
+            alert("管理编号不能为空！");
+            return;
+          }
+
+          try {
+            // 发送数据到后端API
+            const response = await fetch("add_auto_fill_data", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              alert(result.message);
+              // 成功后清空表单
+              form.reset();
+            } else {
+              alert(`操作失败: ${result.message}`);
+            }
+          } catch (error) {
+            console.error("Error:", error);
+            alert("请求出错，请稍后重试。");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
