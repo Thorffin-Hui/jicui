@@ -27,8 +27,7 @@ EMAIL_PASSWORD = os.environ.get("EMAIL_PASSWORD", "hfcgbcedjemddgga")
 EMAIL_SERVER = os.environ.get("EMAIL_SERVER", "smtp.qq.com")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 465)) 
 
-# 提醒邮件的收件人列表。可以包含多个地址。
-RECIPIENTS = ["wangluyao@thcx47.wecom.work", "3175467425@qq.com"]
+
 # 邮件主题
 EMAIL_SUBJECT = "证书到期提醒"
 
@@ -43,13 +42,51 @@ except Exception as e:
     print(f"数据库引擎创建失败，请检查DB_URL配置: {e}")
     engine = None
 
+# 提醒邮件的收件人列表。可以包含多个地址。
+
+def get_all_user_emails():
+    """
+    查询 PostgreSQL 数据库中 'user' 表的所有 email 属性。
+
+    :return: 包含所有邮箱地址的列表。如果查询失败则返回空列表。
+    """
+    # 检查引擎是否已定义
+    if not engine:
+        print("错误: 数据库引擎未初始化。")
+        return []
+
+    try:
+        # 使用 with 语句自动管理数据库连接的打开和关闭
+        with engine.connect() as connection:
+            # 使用 text() 创建一个可防止 SQL 注入的文本 SQL 表达式
+            # 注意: 'user' 在一些数据库中是保留关键字，这里使用双引号来避免冲突
+            sql_query = text("SELECT email FROM \"user\"")
+            
+            # 执行查询
+            result = connection.execute(sql_query)
+            
+            # 从查询结果中提取所有 email 地址
+            # result.scalars() 返回一个迭代器，其中包含每行的第一个值
+            emails = list(result.scalars())
+            return emails
+
+    except Exception as e:
+        print(f"数据库查询失败: {e}")
+        return []
+
+# 调用函数并将其结果写入 RECIPIENTS 列表
+RECIPIENTS = get_all_user_emails()
+
+# 打印结果进行验证
+print(f"收件人列表已更新: {RECIPIENTS}")
+
+
 def get_expiring_certificates(days_until_expiry):
     """
-    根据到期天数从数据库中查询证书。
-    这个函数使用 SQLAlchemy 的 SQL 表达式语言，可以有效防止 SQL 注入。
+    根据到期天数从数据库中查询证书及其关联的设备管理编号。
     
     :param days_until_expiry: 到期前天数（30, 15, 7）。
-    :return: 一个包含符合条件证书信息的字典列表。
+    :return: 一个包含符合条件证书和设备管理编号信息的字典列表。
     """
     if not engine:
         return []
@@ -57,31 +94,27 @@ def get_expiring_certificates(days_until_expiry):
     try:
         with engine.connect() as connection:
             if days_until_expiry > 7:
-                # 精确匹配到期日期（30天和15天）的证书。
-                # 注意：这里已将列名 'certificate_base_info_id' 修改为 'id'。
                 sql_query = text(
                     """
-                    SELECT id, traceability_expiry 
-                    FROM certificate_basic_info 
-                    WHERE traceability_expiry = (CURRENT_DATE + INTERVAL :days_until_expiry_str);
+                    SELECT cbi.id, cbi.traceability_expiry, d.management_number
+                    FROM certificate_basic_info AS cbi
+                    JOIN device AS d ON cbi.device_id = d.id
+                    WHERE cbi.traceability_expiry = (CURRENT_DATE + INTERVAL :days_until_expiry_str);
                     """
                 )
-                # 当有参数时，传递参数字典
                 result = connection.execute(sql_query, {'days_until_expiry_str': f'{days_until_expiry} days'})
             else:
-                # 模糊匹配7天内到期的证书。
-                # 注意：这里已将列名 'certificate_base_info_id' 修改为 'id'。
                 sql_query = text(
                     """
-                    SELECT id, traceability_expiry 
-                    FROM certificate_basic_info 
-                    WHERE traceability_expiry BETWEEN CURRENT_DATE AND (CURRENT_DATE + INTERVAL '7 days');
+                    SELECT cbi.id, cbi.traceability_expiry, d.management_number
+                    FROM certificate_basic_info AS cbi
+                    JOIN device AS d ON cbi.device_id = d.id
+                    WHERE cbi.traceability_expiry BETWEEN CURRENT_DATE AND (CURRENT_DATE + INTERVAL '7 days');
                     """
                 )
-                # 当没有参数时，直接执行查询
                 result = connection.execute(sql_query)
             
-            # 将查询结果转换为字典列表，方便后续处理
+            # 将查询结果转换为字典列表
             return [dict(row) for row in result.mappings()]
     except Exception as e:
         print(f"数据库查询失败，请检查SQL和数据库连接: {e}")
@@ -137,14 +170,14 @@ def main():
             print(f"找到 {len(certificates)} 个在 {days} 天或更短时间内到期的证书。")
             for cert in certificates:
                 # 邮件正文中使用的证书ID已修改为 'id'
-                cert_id = cert['id']
+                management_number = cert['management_number']
                 expiry_date = cert['traceability_expiry'].strftime('%Y-%m-%d')
                 
                 # 构造邮件正文，使用 f-string 格式化，方便插入变量
                 email_body = (
                     f"找到 {len(certificates)} 个在 {days} 天或更短时间内到期的证书。"
                     f"尊敬的用户:\n\n"
-                    f"您的溯源即将到期。\n"
+                    f"您的管理编号为{management_number}溯源即将到期。\n"
                     f"到期日期为: {expiry_date}\n\n"
                     f"请尽快处理续期事宜。\n\n"
                     f"此为系统自动发送邮件，请勿回复。\n"

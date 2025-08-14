@@ -86,6 +86,17 @@ def login():
 #用户注册页面
 @app.route('/register', methods=['GET','POST'])
 def register():
+
+    # 检查admin登录状态
+    if 'username' not in session:
+            flash('请先登录')
+            return redirect('login')
+    
+    current_user = User.query.filter_by(username=session['username']).first()
+    if not current_user.is_admin:
+        flash('用户信息错误')
+        return redirect('/')
+    
     if request.method == 'POST':
 
             username = request.form.get('username')
@@ -150,18 +161,6 @@ def logout():
 
 
 """ 用户提交信息部分 """
-DATA_FILE = './data/submit.json'
-# 需要的函数：
-def load_data():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, 'r', encoding='utf-8') as f:
-            return json.load(f)
-        
-def save_data(data):
-    with open(DATA_FILE, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-
 
 # 1. 用户提交设备信息、溯源要求
 
@@ -182,6 +181,7 @@ class Device(db.Model):
 
     # 关系
     user = db.relationship('User', backref='devices')
+    certificate_basic_info = db.relationship('CertificateBasicInfo', backref='devices', uselist=False)
 
 # 创建溯源信息表
 class Traceability(db.Model):
@@ -206,7 +206,6 @@ def user_form():
     
     current_user = User.query.filter_by(username=session['username']).first()
     if not current_user:
-        flash('用户信息错误')
         return redirect('login')
 
     # 获取设备基本信息和溯源信息
@@ -599,6 +598,7 @@ def show_form(device_id):
     # GET请求显示设备信息和溯源记录
     return render_template(
             'show_form.html', 
+            username=session['username'],
             device=device, 
             traces=traceabilities,
             cert=cert,
@@ -613,7 +613,7 @@ def convert_to_shanghai_time(utc_time):
     shanghai_tz = pytz.timezone('Asia/Shanghai')
     return utc_time.replace(tzinfo=pytz.utc).astimezone(shanghai_tz)
 
-@app.route('/user_submit_list', methods=['GET'])
+@app.route('/user_submit_list', methods=['GET', 'POST'])
 def user_submit_list():
     
     # 检查登录状态
@@ -630,34 +630,56 @@ def user_submit_list():
     username = session['username']
     user = User.query.filter_by(username=username).first()
 
+    if request.method == 'POST':
+        management_number = request.form.get('management_number')
+        devices = Device.query.filter_by(management_number=management_number).order_by(desc(Device.created_at)).all()
+        #身份
+        if user.is_admin:
+            for device in devices:
+                if device.created_at:
+                    device.created_at = convert_to_shanghai_time(device.created_at)
+                if device.state == 'in-review':
+                    device.state = 'need-review'
+                elif device.state  == 'approved-1':
+                    device.state = 'need-post'
+                elif device.state  == 'in-review-2':
+                    device.state = 'need-review-2'
+        else:
+            for device in devices:
+                if device.created_at:
+                    device.created_at = convert_to_shanghai_time(device.created_at)
+
+        return render_template('user_submit_list.html', username=username, devices=devices)
+
+    # query all
     # Check if the user is an admin
-    if user.is_admin:
-        devices = Device.query.order_by(desc(Device.created_at)).all()
-        for device in devices:
-            if device.created_at:
-                device.created_at = convert_to_shanghai_time(device.created_at)
-            if device.state == 'in-review':
-                device.state = 'need-review'
-            elif device.state  == 'approved-1':
-                device.state = 'need-post'
-            elif device.state  == 'in-review-2':
-                device.state = 'need-review-2'
-        
-        
     else:
-        devices = Device.query.filter_by(user_id=user.id).order_by(desc(Device.created_at)).all()
-        for device in devices:
-            if device.created_at:
-                device.created_at = convert_to_shanghai_time(device.created_at)
+        devices = Device.query.order_by(desc(Device.created_at)).all()
+        if user.is_admin:
+            for device in devices:
+                if device.created_at:
+                    device.created_at = convert_to_shanghai_time(device.created_at)
+                if device.state == 'in-review':
+                    device.state = 'need-review'
+                elif device.state  == 'approved-1':
+                    device.state = 'need-post'
+                elif device.state  == 'in-review-2':
+                    device.state = 'need-review-2'
+            
+        else:
+            for device in devices:
+                if device.created_at:
+                    device.created_at = convert_to_shanghai_time(device.created_at)
 
+        return render_template('user_submit_list.html', username=username, devices=devices)
 
+@app.route('/week_list', methods=['GET'])
+def week_list():
+    return render_template('week_list.html')
 
-    return render_template('user_submit_list.html', username=username, devices=devices)
-
-
-
-
-
+@app.route('/month_list', methods=['GET'])
+def month_list():
+    return render_template('month_list.html')
 
 if __name__ == '__main__':
     with app.app_context():
