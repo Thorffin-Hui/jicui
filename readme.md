@@ -8,8 +8,12 @@
 
 ## 1. 依赖
 
-- 技术：Python 3.12.10, Flask, HTML, CSS, JS, PostgreSQL 17.6
-- 库: pip install Flask Flask-SQLAlchemy Werkzeug Pytz
+- Python 3.12.10
+  Flask 3.1.0
+  Flask-SQLAlchemy 3.1.1
+  Werkzeug 3.1.3
+  Pytz 2025.2
+  PostgreSQL 17.6
 
 ## 2. 数据库
 

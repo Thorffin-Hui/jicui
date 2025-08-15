@@ -5,6 +5,22 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from datetime import datetime, timedelta
 from sqlalchemy import create_engine, text
+import logging
+
+# 配置日志记录器
+# 定义日志的格式，包括时间、日志级别和消息
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    filename='send_reminders.log', # 这一行是关键
+    filemode='a', # 'a' 表示追加模式，不会覆盖之前的文件内容
+    encoding='utf-8'
+)
+
+# ... main 函数及其他代码
 
 # ==============================================================================
 # 1. 配置信息 - 请将以下占位符替换为你的实际信息
@@ -158,35 +174,40 @@ def main():
     """
     主程序，协调数据库查询和邮件发送。
     """
-    print("开始运行证书到期提醒脚本...")
-    
-    # 定义提醒规则：到期前30天、15天、和7天内。
-    # 脚本会按顺序检查这些规则。
+    logging.info("开始运行证书到期提醒脚本...")
+
     days_to_check = [30, 15, 7]
-    
+
     for days in days_to_check:
-        certificates = get_expiring_certificates(days)
-        if certificates:
-            print(f"找到 {len(certificates)} 个在 {days} 天或更短时间内到期的证书。")
-            for cert in certificates:
-                # 邮件正文中使用的证书ID已修改为 'id'
-                management_number = cert['management_number']
-                expiry_date = cert['traceability_expiry'].strftime('%Y-%m-%d')
-                
-                # 构造邮件正文，使用 f-string 格式化，方便插入变量
-                email_body = (
-                    f"找到 {len(certificates)} 个在 {days} 天或更短时间内到期的证书。"
-                    f"尊敬的用户:\n\n"
-                    f"您的管理编号为{management_number}溯源即将到期。\n"
-                    f"到期日期为: {expiry_date}\n\n"
-                    f"请尽快处理续期事宜。\n\n"
-                    f"此为系统自动发送邮件，请勿回复。\n"
-                )
-                
-                # 调用邮件发送函数
-                send_email(RECIPIENTS, EMAIL_SUBJECT, email_body)
-    
-    print("脚本运行完成。")
+        try:
+            certificates = get_expiring_certificates(days)
+            if certificates:
+                logging.info(f"找到 {len(certificates)} 个在 {days} 天或更短时间内到期的证书。")
+                for cert in certificates:
+                    management_number = cert['management_number']
+                    expiry_date = cert['traceability_expiry'].strftime('%Y-%m-%d')
+                    
+                    email_body = (
+                        f"尊敬的用户:\n\n"
+                        f"您的管理编号为{management_number}溯源即将到期。\n"
+                        f"到期日期为: {expiry_date}\n\n"
+                        f"请尽快处理续期事宜。\n\n"
+                        f"此为系统自动发送邮件，请勿回复。\n"
+                    )
+                    
+                    send_email(RECIPIENTS, EMAIL_SUBJECT, email_body)
+                    # 记录成功发送的邮件
+                    logging.info(f"已为管理编号 {management_number} 的证书发送提醒邮件。")
+            else:
+                logging.info(f"未找到在 {days} 天内到期的证书。")
+
+        except Exception as e:
+            # 捕获并记录可能出现的错误
+            logging.error(f"处理 {days} 天内到期证书时发生错误: {e}")
+            # 打印完整的错误堆栈信息
+            logging.exception("完整的错误堆栈如下:")
+
+    logging.info("脚本运行完成。")
 
 # 当脚本作为独立程序运行时，执行 main() 函数
 if __name__ == "__main__":
