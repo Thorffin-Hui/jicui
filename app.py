@@ -121,8 +121,11 @@ class OtherInfoConclusion(db.Model):
 """ -----主界面----- """
 @app.route('/')
 def index():
-    username = session['username']
-    return render_template('index.html',username=username)
+    if 'username' not in session:
+        return render_template('index.html')
+    else:
+        username = session['username']
+        return render_template('index.html', username=username)
 
 
 
